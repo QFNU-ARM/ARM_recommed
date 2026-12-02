@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ARM嵌入式实验室标识">
+  <defs>
+    <linearGradient id="lmSurface" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14324b"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </linearGradient>
+    <linearGradient id="lmTrace" x1="18" y1="16" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d4fdff"/>
+      <stop offset=".55" stop-color="#5ee7f5"/>
+      <stop offset="1" stop-color="#4a9dff"/>
+    </linearGradient>
+    <radialGradient id="lmCore" cx="0" cy="0" r="1" gradientTransform="translate(32 32) rotate(90) scale(15)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5ee7f5" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#5ee7f5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lmSurface)" stroke="#31586d"/>
+
+  <g stroke="url(#lmTrace)" stroke-width="2.4" stroke-linecap="round" opacity=".92">
+    <path d="M20 14V8M32 14V7M44 14V8"/>
+    <path d="M20 50v6M32 50v7M44 50v6"/>
+    <path d="M14 20H8M14 32H7M14 44H8"/>
+    <path d="M50 20h6M50 32h7M50 44h6"/>
+  </g>
+
+  <rect x="16" y="16" width="32" height="32" rx="8" fill="#081727" stroke="url(#lmTrace)" stroke-opacity=".8"/>
+  <rect x="20.5" y="20.5" width="23" height="23" rx="5" stroke="#3f7f99" stroke-opacity=".55"/>
+
+  <circle cx="32" cy="32" r="15" fill="url(#lmCore)"/>
+  <path d="M32 23.5 40.5 32 32 40.5 23.5 32 32 23.5Z" stroke="url(#lmTrace)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="6.4" stroke="#5ee7f5" stroke-opacity=".45"/>
+  <circle cx="32" cy="32" r="3.2" fill="#dcfeff"/>
+
+  <circle cx="49" cy="14" r="2.6" fill="#5ff2c4"/>
+</svg>

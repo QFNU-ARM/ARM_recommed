@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060b14">
+<meta name="description" content="曲阜师范大学网络空间安全学院 ARM嵌入式实验室 · 从 C 语言、指针、结构体与单片机外设出发，做能运行的真实系统 · 实验中心 C510">
+<title>ARM嵌入式实验室 · 从一行代码到真实世界的创新</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ARM嵌入式实验室 · 从一行代码到真实世界的创新">
+<meta property="og:description" content="曲阜师范大学网络空间安全学院 · 嵌入式系统学习、研究与实践 · 实验中心 C510">
+<meta property="og:site_name" content="ARM嵌入式实验室">
+<link rel="icon" href="lab-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="theme.css?v=20261202">
+<script defer src="script.js?v=20261202"></script>
+</head>
+<body class="page-home">
+<div class="fx-grid" aria-hidden="true"></div>
+<canvas class="fx-bg" id="fx-bg" aria-hidden="true"></canvas>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>曲阜师范大学 · 网络空间安全学院</span>
+    <span>EST. 2021 · ROOM C510 · ARM EMBEDDED SYSTEMS</span>
+  </div>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ARM嵌入式实验室首页">
+      <span class="logo" aria-hidden="true"><img src="lab-mark.svg" width="48" height="48" alt="" decoding="async"></span>
+      <span>
+        <strong>ARM嵌入式实验室</strong>
+        <small>ARM EMBEDDED SYSTEMS LAB</small>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false">
+      <span class="menu-label">菜单</span>
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav id="nav" aria-label="主导航">
+      <a class="active" aria-current="page" href="index.html">首页</a>
+      <a href="about.html">实验室介绍</a>
+      <a href="research.html">研究方向</a>
+      <a href="learning.html">学习路线</a>
+      <a href="team.html">团队成员</a>
+      <a href="destinations.html">成员去向</a>
+      <a href="outputs.html">竞赛与成果</a>
+      <a href="equipment.html">实验设备</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>OPEN FOR 2026 · 欢迎新成员</span>
+        <h1>从一行代码，<br>到真实世界的创新。</h1>
+        <p class="hero-sub">ARM EMBEDDED SYSTEMS LAB</p>
+        <p class="hero-desc">面向嵌入式系统的学习、研究与实践。从 C 语言的数组、指针与结构体出发，再到单片机外设、实时系统与边缘计算，把课堂知识做成能运行的真实系统。</p>
+        <div class="actions">
+          <a class="button" href="research.html">探索研究方向 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="learning.html">查看学习路线 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>C510</strong><span>实验室所在地</span></div>
+          <a href="team.html"><strong data-count="34">34</strong><span>位实验室成员</span></a>
+          <a href="research.html"><strong class="infinity" aria-label="无限">∞</strong><span>可探索的方向</span></a>
+        </div>
+      </div>
+
+      <div class="chip-art" data-tilt>
+        <div class="chip-hud">
+          <span><i class="signal-dot" aria-hidden="true"></i> ARM / EMBEDDED SYSTEMS</span>
+          <span>SYS.ONLINE</span>
+        </div>
+        <svg viewBox="0 0 560 460" role="img" aria-labelledby="chipTitle chipDesc">
+          <title id="chipTitle">处理器与外设连接示意</title>
+          <desc id="chipDesc">中央是 ARM 微控制器芯片，四周的电路走线连接感知、控制、通信、存储与边缘计算模块。</desc>
+          <defs>
+            <pattern id="dotGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1" fill="#7fb6cf" opacity=".2"></circle>
+            </pattern>
+            <linearGradient id="chipBody" x1="180" y1="140" x2="380" y2="320" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#123a56"></stop>
+              <stop offset="1" stop-color="#071a2c"></stop>
+            </linearGradient>
+            <linearGradient id="chipEdge" x1="180" y1="140" x2="380" y2="320" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8ceef8"></stop>
+              <stop offset="1" stop-color="#2c6b8e"></stop>
+            </linearGradient>
+            <radialGradient id="coreGlow" cx="0" cy="0" r="1" gradientTransform="translate(280 230) scale(120)" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5ee7f5" stop-opacity=".2"></stop>
+              <stop offset="1" stop-color="#5ee7f5" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+
+          <rect width="560" height="460" rx="14" fill="#071624"></rect>
+          <rect width="560" height="460" rx="14" fill="url(#dotGrid)"></rect>
+          <circle cx="280" cy="230" r="170" fill="url(#coreGlow)"></circle>
+
+          <g fill="none" stroke="#3f7f99" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+            <path d="M198 152H120V92H62"></path>
+            <path d="M198 200H104V124H36"></path>
+            <path d="M198 262H96V330H56"></path>
+            <path d="M198 308H142V378H88"></path>
+            <path d="M250 140V76H326V48"></path>
+            <path d="M310 140V96H404V62"></path>
+            <path d="M362 140V110H482V76"></path>
+            <path d="M362 240H470V196H520"></path>
+            <path d="M362 292H500"></path>
+            <path d="M362 320V374H432V414"></path>
+            <path d="M310 320V398H362V428"></path>
+            <path d="M250 320V392H186V424"></path>
+          </g>
+
+          <g class="trace-flow" fill="none" stroke="#9bf6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M198 152H120V92H62"></path>
+            <path d="M198 262H96V330H56"></path>
+            <path d="M310 140V96H404V62"></path>
+            <path d="M362 240H470V196H520"></path>
+            <path d="M250 320V392H186V424"></path>
+          </g>
+
+          <g fill="#0f2d42" stroke="#4f93aa" stroke-width="1.2">
+            <rect x="244" y="132" width="12" height="8" rx="2"></rect>
+            <rect x="304" y="132" width="12" height="8" rx="2"></rect>
+            <rect x="356" y="132" width="12" height="8" rx="2"></rect>
+            <rect x="244" y="320" width="12" height="8" rx="2"></rect>
+            <rect x="304" y="320" width="12" height="8" rx="2"></rect>
+            <rect x="356" y="320" width="12" height="8" rx="2"></rect>
+            <rect x="172" y="148" width="8" height="12" rx="2"></rect>
+            <rect x="172" y="196" width="8" height="12" rx="2"></rect>
+            <rect x="172" y="256" width="8" height="12" rx="2"></rect>
+            <rect x="172" y="302" width="8" height="12" rx="2"></rect>
+            <rect x="380" y="148" width="8" height="12" rx="2"></rect>
+            <rect x="380" y="196" width="8" height="12" rx="2"></rect>
+            <rect x="380" y="256" width="8" height="12" rx="2"></rect>
+            <rect x="380" y="302" width="8" height="12" rx="2"></rect>
+          </g>
+
+          <rect x="180" y="140" width="200" height="180" rx="16" fill="url(#chipBody)" stroke="url(#chipEdge)" stroke-width="1.5"></rect>
+          <rect x="196" y="156" width="168" height="148" rx="10" fill="none" stroke="#2b5c75" stroke-width="1"></rect>
+          <path d="M196 186h168" stroke="#1e4258" stroke-width="1"></path>
+          <text x="280" y="236" fill="#eaf9ff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="3" text-anchor="middle">ARM</text>
+          <text x="280" y="260" fill="#7fb3c8" font-family="Consolas, monospace" font-size="9" letter-spacing="4" text-anchor="middle">CORTEX / EMBEDDED</text>
+          <text x="280" y="292" fill="#4d7790" font-family="Consolas, monospace" font-size="8" letter-spacing="3" text-anchor="middle">U1 · C510</text>
+
+          <g fill="#9abed0" font-family="Consolas, monospace" font-size="9.5" letter-spacing="2.5">
+            <text x="26" y="80">SENSING</text>
+            <text x="424" y="52">CONTROL</text>
+            <text x="18" y="352">EDGE AI</text>
+            <text x="398" y="442">CONNECTIVITY</text>
+            <text x="126" y="446">POWER</text>
+            <text x="258" y="34">MEMORY</text>
+          </g>
+
+          <g fill="#c9f6ff" stroke="#5ee7f5" stroke-width="1.4">
+            <circle class="node" cx="62" cy="92" r="4.5"></circle>
+            <circle class="node" cx="36" cy="124" r="4.5"></circle>
+            <circle class="node" cx="56" cy="330" r="4.5"></circle>
+            <circle class="node" cx="88" cy="378" r="4.5"></circle>
+            <circle class="node" cx="326" cy="48" r="4.5"></circle>
+            <circle class="node" cx="404" cy="62" r="4.5"></circle>
+            <circle class="node" cx="482" cy="76" r="4.5"></circle>
+            <circle class="node" cx="520" cy="196" r="4.5"></circle>
+            <circle class="node" cx="500" cy="292" r="4.5"></circle>
+            <circle class="node" cx="432" cy="414" r="4.5"></circle>
+            <circle class="node" cx="362" cy="428" r="4.5"></circle>
+            <circle class="node" cx="186" cy="424" r="4.5"></circle>
+          </g>
+        </svg>
+        <span class="scanline" aria-hidden="true"></span>
+        <span class="float-tag tag-a" aria-hidden="true">GPIO</span>
+        <span class="float-tag tag-b" aria-hidden="true">ADC</span>
+        <span class="float-tag tag-c" aria-hidden="true">RTOS</span>
+        <span class="art-caption">从感知、计算，到控制与连接</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span class="ticker-item">C LANGUAGE</span><span class="ticker-item">ARRAYS</span><span class="ticker-item">POINTERS</span><span class="ticker-item">STRUCTS</span><span class="ticker-item">BIT OPS</span><span class="ticker-item">GPIO</span><span class="ticker-item">INTERRUPT</span><span class="ticker-item">TIMER</span><span class="ticker-item">PWM</span><span class="ticker-item">ADC</span><span class="ticker-item">UART</span><span class="ticker-item">I²C</span><span class="ticker-item">SPI</span><span class="ticker-item">DMA</span><span class="ticker-item">RTOS</span><span class="ticker-item">FPGA</span><span class="ticker-item">EDGE AI</span><span class="ticker-item">EMBEDDED LINUX</span>
+      </div>
+      <div class="ticker-group">
+        <span class="ticker-item">C LANGUAGE</span><span class="ticker-item">ARRAYS</span><span class="ticker-item">POINTERS</span><span class="ticker-item">STRUCTS</span><span class="ticker-item">BIT OPS</span><span class="ticker-item">GPIO</span><span class="ticker-item">INTERRUPT</span><span class="ticker-item">TIMER</span><span class="ticker-item">PWM</span><span class="ticker-item">ADC</span><span class="ticker-item">UART</span><span class="ticker-item">I²C</span><span class="ticker-item">SPI</span><span class="ticker-item">DMA</span><span class="ticker-item">RTOS</span><span class="ticker-item">FPGA</span><span class="ticker-item">EDGE AI</span><span class="ticker-item">EMBEDDED LINUX</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="home-overview container" aria-labelledby="overview-title">
+    <div class="outcome-panel">
+      <div class="outcome-heading">
+        <span class="eyebrow">PATHWAYS TO THE FUTURE</span>
+        <span>坚持学习与实践，探索自己的方向</span>
+      </div>
+      <div class="direction-grid">
+        <article><span class="direction-code">FURTHER STUDY</span><h3>考研深造</h3><p>积累专业基础，探索更深入的学术方向。</p></article>
+        <article><span class="direction-code">RECOMMENDED ADMISSION</span><h3>保研发展</h3><p>重视学业与实践，持续提升综合能力。</p></article>
+        <article><span class="direction-code">CAREER DEVELOPMENT</span><h3>就业成长</h3><p>打磨工程技能，走向真实的技术应用。</p></article>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">EXPLORE THE LAB</div>
+        <h2 id="overview-title">探索实验室</h2>
+      </div>
+      <p>从技术探索，到团队成长</p>
+    </div>
+
+    <div class="portal-grid">
+      <a class="card portal-card" href="about.html">
+        <div class="portal-top"><span class="portal-num">01 / ABOUT</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg></span></div>
+        <h3>认识 C510 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>了解实验室、指导教师与学习氛围。</p>
+      </a>
+      <a class="card portal-card" href="research.html">
+        <div class="portal-top"><span class="portal-num">02 / RESEARCH</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 12l5.5-5.5"></path></svg></span></div>
+        <h3>研究与实践 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>嵌入式控制、智能感知与物联网通信。</p>
+      </a>
+      <a class="card portal-card" href="learning.html">
+        <div class="portal-top"><span class="portal-num">03 / LEARNING</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"></path></svg></span></div>
+        <h3>学习路线 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>C 语言、单片机外设与工程能力的成长地图。</p>
+      </a>
+      <a class="card portal-card" href="team.html">
+        <div class="portal-top"><span class="portal-num">04 / PEOPLE</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.5.5 4 2.5 4 5"></path></svg></span></div>
+        <h3>团队与成长 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>2021—2025 级，34 位成员的共同足迹。</p>
+      </a>
+      <a class="card portal-card" href="outputs.html">
+        <div class="portal-top"><span class="portal-num">05 / ACHIEVEMENTS</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 13v4M8 21h8M10 21v-4h4v4"></path></svg></span></div>
+        <h3>竞赛与成果 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>学科竞赛、创新项目与知识产权成果。</p>
+      </a>
+      <a class="card portal-card" href="equipment.html">
+        <div class="portal-top"><span class="portal-num">06 / PLATFORMS</span><span class="portal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"></path></svg></span></div>
+        <h3>设备与平台 <span class="portal-arrow" aria-hidden="true">↗</span></h3>
+        <p>从 MCU、FPGA 到嵌入式计算平台。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="skills-band" id="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="skill-layout">
+        <div class="skill-copy">
+          <div class="eyebrow">CORE SKILLS</div>
+          <h2 id="skills-title">我们要掌握的核心能力</h2>
+          <p>嵌入式开发是“软件直接操作硬件”的工程能力。我们不追求一开始就什么都会，而是沿着一条清晰的主线，把基础打牢，把系统做完整。</p>
+          <ul class="skill-points">
+            <li>C 语言不是“学过”，而是能用<b>数组、指针、结构体</b>描述真实的硬件与外设。</li>
+            <li>单片机不只是“点灯”，而是能配置<b>GPIO、中断、定时器、PWM、ADC、串口、I²C、SPI、DMA</b>。</li>
+            <li>项目不只是“跑通一次”，而是能<b>调试、整理、复现</b>，并把它讲清楚。</li>
+          </ul>
+          <a class="text-link" href="learning.html">完整学习路线与自测清单 <span aria-hidden="true">→</span></a>
+
+          <div class="cap-grid">
+            <article class="card cap-card">
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"></path></svg></span>
+              <h3>C 语言基础</h3>
+              <div class="cap-tags"><span>数组</span><span>指针</span><span>结构体</span><span>位运算</span><span>函数指针</span></div>
+              <p>理解地址与内存，能用结构体组织数据、用指针访问硬件。</p>
+            </article>
+            <article class="card cap-card">
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg></span>
+              <h3>单片机外设</h3>
+              <div class="cap-tags"><span>GPIO</span><span>中断</span><span>定时器</span><span>PWM</span><span>ADC</span><span>UART</span><span>I²C</span><span>SPI</span><span>DMA</span></div>
+              <p>从寄存器配置到中断与 DMA，让外设稳定地工作起来。</p>
+            </article>
+            <article class="card cap-card">
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 20h20M8 9h3M8 12h6"></path></svg></span>
+              <h3>系统与工程</h3>
+              <div class="cap-tags"><span>RTOS</span><span>状态机</span><span>协议</span><span>调试</span><span>Git</span></div>
+              <p>用任务、队列和状态机组织复杂逻辑，让代码可维护、可复现。</p>
+            </article>
+            <article class="card cap-card">
+              <span class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+              <h3>硬件与工具</h3>
+              <div class="cap-tags"><span>原理图</span><span>示波器</span><span>逻辑分析仪</span><span>焊接</span><span>PCB</span></div>
+              <p>看得懂电路、量得出信号，能把软硬件问题定位到具体位置。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <span class="code-dot" aria-hidden="true"></span><span class="code-dot" aria-hidden="true"></span><span class="code-dot" aria-hidden="true"></span>
+            <span class="code-title">device.c · 结构体与指针</span>
+          </div>
+          <pre class="code-body"><code><span class="tok-com">/* 用结构体描述外设，用指针操作它 */</span>
+<span class="tok-kw">typedef</span> <span class="tok-kw">struct</span> {
+    <span class="tok-kw">volatile</span> <span class="tok-ty">uint32_t</span> *reg;
+    <span class="tok-ty">uint8_t</span>  pin;
+    <span class="tok-ty">uint16_t</span> mode;
+} <span class="tok-ty">gpio_t</span>;
+
+<span class="tok-kw">typedef</span> <span class="tok-kw">struct</span> {
+    <span class="tok-ty">gpio_t</span>  in1, in2;
+    <span class="tok-ty">int16_t</span> speed;      <span class="tok-com">/* -100 ~ 100 */</span>
+} <span class="tok-ty">motor_t</span>;
+
+<span class="tok-kw">void</span> <span class="tok-fn">motor_set</span>(<span class="tok-ty">motor_t</span> *m, <span class="tok-ty">int16_t</span> speed)
+{
+    m-&gt;speed = speed;
+    <span class="tok-kw">if</span> (speed &gt;= <span class="tok-num">0</span>) {
+        <span class="tok-fn">gpio_write</span>(&amp;m-&gt;in1, <span class="tok-num">1</span>);
+        <span class="tok-fn">gpio_write</span>(&amp;m-&gt;in2, <span class="tok-num">0</span>);
+    } <span class="tok-kw">else</span> {
+        <span class="tok-fn">gpio_write</span>(&amp;m-&gt;in1, <span class="tok-num">0</span>);
+        <span class="tok-fn">gpio_write</span>(&amp;m-&gt;in2, <span class="tok-num">1</span>);
+    }
+    <span class="tok-fn">pwm_set</span>(m-&gt;speed);
+}
+
+<span class="tok-com">/* 位运算配置寄存器：置位 / 清零 */</span>
+<span class="tok-pre">#define</span> BIT(n) (<span class="tok-num">1UL</span> &lt;&lt; (n))
+REG-&gt;CR1 |=  BIT(<span class="tok-num">0</span>);   <span class="tok-com">/* 使能 */</span>
+REG-&gt;CR1 &amp;= ~BIT(<span class="tok-num">1</span>);   <span class="tok-com">/* 清除 */</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join-panel container" id="join" aria-labelledby="join-title">
+    <div class="join-copy">
+      <div class="eyebrow">JOIN THE LAB</div>
+      <h2 id="join-title">若感兴趣，请加入我们</h2>
+      <p>欢迎对嵌入式、硬件设计、物联网或人工智能感兴趣的同学联系我们。请附上个人简历，并在邮件中介绍姓名、年级、专业、兴趣方向与学习经历。</p>
+      <p class="check-note">点击邮箱即可复制</p>
+    </div>
+    <div class="join-addresses">
+      <h3>联系邮箱</h3>
+      <dl>
+        <div>
+          <dt>主收件人</dt>
+          <dd><button class="contact-email" type="button" data-copy="3164959731@qq.com" aria-label="复制主联系邮箱 3164959731@qq.com">3164959731@qq.com</button></dd>
+        </div>
+        <div>
+          <dt>请同时抄送</dt>
+          <dd>
+            <button class="contact-email" type="button" data-copy="1091080823@qq.com" aria-label="复制邮箱 1091080823@qq.com">1091080823@qq.com</button>
+            <button class="contact-email" type="button" data-copy="3435589331@qq.com" aria-label="复制邮箱 3435589331@qq.com">3435589331@qq.com</button>
+            <button class="contact-email" type="button" data-copy="3624098271@qq.com" aria-label="复制邮箱 3624098271@qq.com">3624098271@qq.com</button>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="logo" aria-hidden="true"><img src="lab-mark.svg" width="40" height="40" alt="" loading="lazy"></span>
+      <div>
+        <strong>ARM嵌入式实验室</strong>
+        <p>ARM EMBEDDED SYSTEMS LAB</p>
+        <p class="footer-desc">曲阜师范大学网络空间安全学院 · 实验中心 C510</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>EXPLORE</h4>
+      <a href="about.html">实验室介绍</a>
+      <a href="research.html">研究方向</a>
+      <a href="learning.html">学习路线</a>
+      <a href="team.html">团队成员</a>
+      <a href="destinations.html">成员去向</a>
+    </div>
+    <div class="footer-col">
+      <h4>CONTACT</h4>
+      <button class="contact-email" type="button" data-copy="3164959731@qq.com" aria-label="复制联系邮箱 3164959731@qq.com">3164959731@qq.com</button>
+      <span>实验中心 C510</span>
+      <a href="about.html#join">加入我们 ↗</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="year">2026</span> ARM嵌入式实验室</span>
+    <span>曲阜师范大学 · 网络空间安全学院</span>
+    <a href="#main">返回顶部 ↑</a>
+  </div>
+</footer>
+</body>
+</html>
